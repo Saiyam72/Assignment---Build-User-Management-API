@@ -1,0 +1,81 @@
+Implementation Plan: Bootstrap User Management API with Controller Layer
+This plan covers the bootstrapping of the User Management API, including the Entity, DTO, Repository, custom exceptions, mapping utility, Service layer, and REST Controller with a Global Exception Handler.
+
+Proposed Project Settings
+Spring Boot Version: 3.3.0
+Java Version: 17
+Package Name: com.example.usermanagement
+Proposed Changes
+
+1. Build and Configuration Files
+[NEW] 
+pom.xml
+Standard Spring Boot Maven configuration with Web, Data JPA, H2 Database, Lombok, and Test dependencies.
+[NEW] 
+application.properties
+Configure H2 in-memory database, JPA/Hibernate settings, and H2 Console access.
+
+2. Main Entry Point
+[NEW] 
+UserManagementApplication.java
+Standard @SpringBootApplication entry point class.
+
+3. Domain Model and Data Transfer Object (DTO)
+[NEW] 
+User.java (Entity)
+A JPA entity with Lombok annotations (@Data, @NoArgsConstructor, @AllArgsConstructor).
+[NEW] 
+UserDTO.java (DTO)
+A secure DTO excluding the password field.
+
+4. Mapper Utility
+[NEW] 
+UserMapper.java
+Utility class to map between User entity and UserDTO.
+
+5. Repository Layer
+[NEW] 
+UserRepository.java
+Extends JpaRepository<User, Long> with Optional<User> findByEmail(String email);.
+
+6. Custom Exception Layer & Global Handler
+[NEW] 
+ResourceNotFoundException.java
+Custom exception for non-existent users.
+[NEW] 
+EmailAlreadyExistsException.java
+Custom exception for duplicate emails.
+[NEW] 
+
+GlobalExceptionHandler.java
+A @ControllerAdvice class to format error responses into a clean JSON structure:
+json
+
+{
+  "timestamp": "2026-06-17T13:23:32",
+  "message": "Error message details",
+  "details": "Request description"
+}
+7. Service Layer
+[NEW] 
+UserService.java
+Interface defining the operations.
+[NEW] 
+UserServiceImpl.java
+Implementation class containing validation, mapping, and database interaction.
+8. Controller Layer
+[NEW] 
+UserController.java
+Exposes the following endpoints:
+POST /api/users (Returns 201 Created)
+GET /api/users (Returns 200 OK)
+GET /api/users/{id} (Returns 200 OK)
+PUT /api/users/{id} (Returns 200 OK)
+DELETE /api/users/{id} (Returns 204 No Content)
+Verification Plan
+Automated Verification
+We will run a maven compile/test command to ensure that:
+
+The project structure is valid.
+All custom business logic, mapping, exceptions, controllers, and lombok annotations compile properly.
+mvn clean compile
